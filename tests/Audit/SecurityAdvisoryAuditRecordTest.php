@@ -82,7 +82,7 @@ class SecurityAdvisoryAuditRecordTest extends KernelTestCase
     private function auditCount(AuditLogEventType $type): int
     {
         $connection = static::getContainer()->get(Connection::class);
-        \assert($connection instanceof Connection);
+        self::assertInstanceOf(Connection::class, $connection);
 
         return (int) $connection->fetchOne('SELECT COUNT(*) FROM audit_log WHERE type = ?', [$type->value]);
     }
@@ -93,7 +93,7 @@ class SecurityAdvisoryAuditRecordTest extends KernelTestCase
     private function latestAttributes(AuditLogEventType $type): array
     {
         $connection = static::getContainer()->get(Connection::class);
-        \assert($connection instanceof Connection);
+        self::assertInstanceOf(Connection::class, $connection);
 
         $attributes = $connection->fetchOne('SELECT attributes FROM audit_log WHERE type = ? ORDER BY datetime DESC, id DESC LIMIT 1', [$type->value]);
 
@@ -103,7 +103,7 @@ class SecurityAdvisoryAuditRecordTest extends KernelTestCase
     private function latestPackageId(AuditLogEventType $type): ?int
     {
         $connection = static::getContainer()->get(Connection::class);
-        \assert($connection instanceof Connection);
+        self::assertInstanceOf(Connection::class, $connection);
 
         $packageId = $connection->fetchOne('SELECT packageId FROM audit_log WHERE type = ? ORDER BY datetime DESC, id DESC LIMIT 1', [$type->value]);
 

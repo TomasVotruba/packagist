@@ -103,7 +103,7 @@ class SupportControllerTest extends IntegrationTestCase
         $this->assertEmailCount(0);
 
         $message = $this->firstMessage($request);
-        self::assertNotNull($message);
+        self::assertInstanceOf(SupportRequestMessage::class, $message);
         self::assertTrue($message->internal);
         self::assertSame('Checked the repo, looks legit.', $message->contents);
     }
@@ -128,7 +128,7 @@ class SupportControllerTest extends IntegrationTestCase
         self::assertStringContainsString('All three packages are yours now.', $mail->getTextBody());
 
         $message = $this->firstMessage($request);
-        self::assertNotNull($message);
+        self::assertInstanceOf(SupportRequestMessage::class, $message);
         self::assertFalse($message->internal);
     }
 
@@ -527,7 +527,7 @@ class SupportControllerTest extends IntegrationTestCase
         self::assertSame(['requester'], array_map(static fn (User $u): string => $u->getUsername(), $reloaded->getMaintainers()->toArray()));
 
         $message = $this->firstMessage($request);
-        self::assertNotNull($message);
+        self::assertInstanceOf(SupportRequestMessage::class, $message);
         self::assertTrue($message->internal);
         self::assertSame('Transferred acme/one to requester.', $message->contents);
 
@@ -890,7 +890,7 @@ class SupportControllerTest extends IntegrationTestCase
         self::assertTrue($two->isFrozen());
 
         $message = $this->firstMessage($request);
-        self::assertNotNull($message);
+        self::assertInstanceOf(SupportRequestMessage::class, $message);
         self::assertTrue($message->internal);
         self::assertSame('Unfroze frosty/one.', $message->contents);
     }
@@ -997,7 +997,7 @@ class SupportControllerTest extends IntegrationTestCase
         self::assertNotNull($em->getRepository(Package::class)->findOneBy(['name' => 'owner/two']));
 
         $message = $this->firstMessage($request);
-        self::assertNotNull($message);
+        self::assertInstanceOf(SupportRequestMessage::class, $message);
         self::assertSame('Deleted owner/one.', $message->contents);
     }
 

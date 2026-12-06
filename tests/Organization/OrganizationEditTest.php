@@ -65,7 +65,7 @@ class OrganizationEditTest extends IntegrationTestCase
 
         // Read model now lives at the new slug.
         self::assertNull($this->readModel('acme'));
-        self::assertNotNull($this->readModel('acme-inc'));
+        self::assertInstanceOf(Organization::class, $this->readModel('acme-inc'));
 
         // The freed slug is reserved against the same org.
         $reservation = $this->connection->fetchAssociative(
@@ -127,7 +127,7 @@ class OrganizationEditTest extends IntegrationTestCase
         $manager->edit($this->readModel('acme-inc'), $owner, 'acme', 'ACME Corp', null);
 
         self::assertNull($this->readModel('acme-inc'));
-        self::assertNotNull($this->readModel('acme'));
+        self::assertInstanceOf(Organization::class, $this->readModel('acme'));
 
         // Only "acme-inc" is now actively reserved; the reclaimed "acme" reservation is released.
         $active = $this->connection->fetchAllAssociative(

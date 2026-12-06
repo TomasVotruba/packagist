@@ -36,7 +36,7 @@ class DownloadManagerTest extends IntegrationTestCase
 
         $this->downloadManager = self::getService(DownloadManager::class);
         $redis = self::getContainer()->get('snc_redis.default');
-        \assert($redis instanceof Client);
+        self::assertInstanceOf(Client::class, $redis);
         $this->redis = $redis;
 
         $this->cleanup();

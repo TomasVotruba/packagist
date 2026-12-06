@@ -77,7 +77,7 @@ class SecurityAdvisoryWorkerIntegrationTest extends IntegrationTestCase
     private function runWorkerWithSource(RemoteSecurityAdvisoryCollection $collection): void
     {
         $doctrine = static::getContainer()->get(ManagerRegistry::class);
-        \assert($doctrine instanceof ManagerRegistry);
+        self::assertInstanceOf(ManagerRegistry::class, $doctrine);
 
         $source = new class($collection) implements SecurityAdvisorySourceInterface {
             public function __construct(private readonly RemoteSecurityAdvisoryCollection $collection)

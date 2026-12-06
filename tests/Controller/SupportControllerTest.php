@@ -100,7 +100,7 @@ class SupportControllerTest extends IntegrationTestCase
         $this->assertResponseIsSuccessful();
 
         $request = $this->findRequest($user, SupportRequestType::LostTotp);
-        self::assertNotNull($request);
+        self::assertInstanceOf(SupportRequest::class, $request);
         self::assertSame(SupportRequestStatus::Open, $request->status);
 
         // Owner alert first, then the admin nudge.
@@ -138,7 +138,7 @@ class SupportControllerTest extends IntegrationTestCase
         $this->client->submit($crawler->selectButton('Request a reset')->form());
 
         $first = $this->findRequest($user, SupportRequestType::LostTotp);
-        self::assertNotNull($first);
+        self::assertInstanceOf(SupportRequest::class, $first);
 
         $this->client->enableProfiler();
         $emailsBefore = \count(self::getMailerMessages());
@@ -344,7 +344,7 @@ class SupportControllerTest extends IntegrationTestCase
         $this->client->submit($crawler->selectButton('Request a reset')->form());
 
         $request = $this->findRequest($user, SupportRequestType::LostTotp);
-        self::assertNotNull($request);
+        self::assertInstanceOf(SupportRequest::class, $request);
 
         $this->client->getCookieJar()->clear();
         $this->client->request('GET', '/contact/cancel-totp-request/'.$request->publicId.'?token=wrong');
@@ -377,7 +377,7 @@ class SupportControllerTest extends IntegrationTestCase
         $this->assertResponseRedirects('/contact');
 
         $request = $this->findRequest($user, SupportRequestType::PackageTransfer);
-        self::assertNotNull($request);
+        self::assertInstanceOf(SupportRequest::class, $request);
         self::assertSame(['acme/console', 'acme/http-client'], $request->attributesOf(PackageTransferAttributes::class)->packageNames);
         self::assertSame($user->getId(), $request->user->getId());
 
@@ -470,7 +470,7 @@ class SupportControllerTest extends IntegrationTestCase
         $this->assertResponseRedirects('/contact');
 
         $request = $this->findRequest($user, SupportRequestType::AccountDeletion);
-        self::assertNotNull($request);
+        self::assertInstanceOf(SupportRequest::class, $request);
         $attributes = $request->attributesOf(AccountDeletionAttributes::class);
         self::assertSame(PackageDisposition::Abandon, $attributes->packageDisposition);
         self::assertNull($attributes->transferTo);
@@ -498,7 +498,7 @@ class SupportControllerTest extends IntegrationTestCase
         // value object the factory happened to keep in memory.
         $this->getEM()->clear();
         $request = $this->findRequest($user, SupportRequestType::AccountDeletion);
-        self::assertNotNull($request);
+        self::assertInstanceOf(SupportRequest::class, $request);
         $attributes = $request->attributesOf(AccountDeletionAttributes::class);
         self::assertSame(PackageDisposition::Transfer, $attributes->packageDisposition);
         self::assertSame('successor', $attributes->transferTo);
@@ -644,7 +644,7 @@ class SupportControllerTest extends IntegrationTestCase
         $this->assertResponseRedirects('/contact');
 
         $request = $this->findRequest($user, SupportRequestType::PackageUnfreeze);
-        self::assertNotNull($request);
+        self::assertInstanceOf(SupportRequest::class, $request);
         self::assertSame(['frosty/gone'], $request->attributesOf(PackageUnfreezeAttributes::class)->packageNames);
     }
 
@@ -790,7 +790,7 @@ class SupportControllerTest extends IntegrationTestCase
         $this->assertResponseRedirects('/contact');
 
         $request = $this->findRequest($user, SupportRequestType::PackageUrlChange);
-        self::assertNotNull($request);
+        self::assertInstanceOf(SupportRequest::class, $request);
         self::assertSame('https://github.com/moved/thing', $request->attributesOf(PackageUrlChangeAttributes::class)->changes[0]->repository);
     }
 
@@ -862,7 +862,7 @@ class SupportControllerTest extends IntegrationTestCase
         }
 
         $request = $this->findRequest($user, SupportRequestType::PackageUrlChange);
-        self::assertNotNull($request);
+        self::assertInstanceOf(SupportRequest::class, $request);
         self::assertSame(['mover/one', 'mover/two'], $request->attributesOf(PackageUrlChangeAttributes::class)->names());
         // the proof for the added package reaches the admin too
         self::assertStringContainsString('see commit two.', $request->messages->last()->contents);
@@ -890,7 +890,7 @@ class SupportControllerTest extends IntegrationTestCase
         }
 
         $request = $this->findRequest($user, SupportRequestType::PackageUrlChange);
-        self::assertNotNull($request);
+        self::assertInstanceOf(SupportRequest::class, $request);
         $changes = $request->attributesOf(PackageUrlChangeAttributes::class)->changes;
         self::assertCount(1, $changes);
         self::assertSame('https://example.org/moved/one', $changes[0]->repository);
@@ -926,7 +926,7 @@ class SupportControllerTest extends IntegrationTestCase
         }
 
         $request = $this->findRequest($user, SupportRequestType::PackageUrlChange);
-        self::assertNotNull($request);
+        self::assertInstanceOf(SupportRequest::class, $request);
         self::assertSame(['mover/one'], $request->attributesOf(PackageUrlChangeAttributes::class)->names());
         $this->assertEmailCount(0);
     }
@@ -966,7 +966,7 @@ class SupportControllerTest extends IntegrationTestCase
         $this->assertResponseRedirects('/contact');
 
         $request = $this->findRequest($user, SupportRequestType::PackageDeletion);
-        self::assertNotNull($request);
+        self::assertInstanceOf(SupportRequest::class, $request);
         self::assertSame(['owner/one', 'owner/two'], $request->attributesOf(PackageDeletionAttributes::class)->packageNames);
     }
 
@@ -1007,7 +1007,7 @@ class SupportControllerTest extends IntegrationTestCase
         $this->assertResponseRedirects('/contact');
 
         $request = $this->findRequest($user, SupportRequestType::PackageUnfreeze);
-        self::assertNotNull($request);
+        self::assertInstanceOf(SupportRequest::class, $request);
         self::assertSame(['frosty/one', 'frosty/two'], $request->attributesOf(PackageUnfreezeAttributes::class)->packageNames);
         $note = $request->messages->last();
         self::assertNotFalse($note);
@@ -1033,7 +1033,7 @@ class SupportControllerTest extends IntegrationTestCase
         $this->assertResponseRedirects('/contact');
 
         $request = $this->findRequest($user, SupportRequestType::PackageUnfreeze);
-        self::assertNotNull($request);
+        self::assertInstanceOf(SupportRequest::class, $request);
         self::assertCount(0, $request->messages);
         $this->assertEmailCount(0);
     }
@@ -1059,7 +1059,7 @@ class SupportControllerTest extends IntegrationTestCase
         $this->assertResponseRedirects('/contact');
 
         $request = $this->findRequest($user, SupportRequestType::PackageDeletion);
-        self::assertNotNull($request);
+        self::assertInstanceOf(SupportRequest::class, $request);
         self::assertSame(['owner/one', 'owner/two'], $request->attributesOf(PackageDeletionAttributes::class)->packageNames);
     }
 
@@ -1086,7 +1086,7 @@ class SupportControllerTest extends IntegrationTestCase
 
         $this->assertResponseStatusCodeSame(422);
         $request = $this->findRequest($user, SupportRequestType::PackageDeletion);
-        self::assertNotNull($request);
+        self::assertInstanceOf(SupportRequest::class, $request);
         self::assertSame($names, $request->attributesOf(PackageDeletionAttributes::class)->packageNames);
     }
 
